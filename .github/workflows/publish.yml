@@ -1,0 +1,30 @@
+name: Publish to npm
+
+# Push a tag such as v0.1.0 to publish, with provenance.
+# Uses npm trusted publishing (OIDC): no token stored here once it is set up on npmjs.com.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/proxy-monster
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Check the tag matches the package version
+        run: test "v$(node -p 'require(`./package.json`).version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --provenance --access public

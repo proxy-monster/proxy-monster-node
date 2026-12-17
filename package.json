@@ -1,0 +1,52 @@
+{
+  "name": "proxy-monster",
+  "version": "0.1.0",
+  "description": "Official Node.js / TypeScript client for the proxy.monster API: residential, ISP, datacenter and IPv6 proxies, with ready proxy URLs for fetch (undici), axios and node-fetch.",
+  "keywords": ["proxy", "proxies", "residential proxy", "rotating proxy", "socks5", "ipv6 proxy", "web scraping", "proxy.monster", "api client", "sdk", "undici", "axios"],
+  "homepage": "https://github.com/proxy-monster/proxy-monster-node#readme",
+  "bugs": "https://github.com/proxy-monster/proxy-monster-node/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proxy-monster/proxy-monster-node.git"
+  },
+  "license": "MIT",
+  "author": "proxy.monster <contact@proxy.monster> (https://proxy.monster)",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "https-proxy-agent": ">=7",
+    "socks-proxy-agent": ">=8",
+    "undici": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "https-proxy-agent": { "optional": true },
+    "socks-proxy-agent": { "optional": true },
+    "undici": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
